@@ -1,24 +1,33 @@
-# < Titre du travail >
+# troubleshooting dns1
 
-- Auteur(s) :  
-- Date : 
-- Usage des IAGs : 
-
-Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème, ...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).  
-
+- Auteur(s) : Baptiste Grolaux
+- Date : 24 novembre 2025
+- Usage des IAGs : Aucun
 
 ## 1. Bug Report
 
 Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.  
+- le directeur se plaint de problèmes de connexion Internet ou d'accès aux services de l'entreprise
+- Le bug est reproductible en utilisant la simulation GNS3 fournie.
+    - Démarrer les deux postes clients et les deux serveurs.  
+    - Sur le serveur DHCP : lancer la commande "dhcpd -d" dans le répertoire /etc/dhcp/. 
+    - Sur le résolveur DNS : lancer la commande "named -g" dans le répertoire /etc/bind/.  
 
+Voici le schéma représentant l'infrastructure analysée, avec son adressage IP : 
+<img width="865" height="728" alt="Screenshot 2025-11-25 172250" src="https://github.com/user-attachments/assets/c1c036a3-1514-43df-971a-7a956788c30c" />
 
-Il doit donc contenir les informations suivantes : 
+-Pour mettre en évidence le bug, ouvrir une console sur le poste "direction" et simuler une navigation Web via un "ping [www.google.com](http://www.google.com/)" : Le ping échoue.
 
-- Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.). 
-- Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug?  Quels inputs?)
-- Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.  
- 
 ## 2. Collecte des symptômes
+vérifier connectivite internet avec un ping :
+
+résultat attendu est un message icmp Echo Reply.
+
+résultat obtenu est bine une reponce aux sondes Ping, crf ci dessous.
+
+<img width="627" height="215" alt="image" src="https://github.com/user-attachments/assets/b1590883-d0af-42e3-98e4-9fb35aaaa8d5" />
+
+**conclusion la direction possède donc bien d'une connectivité internet**
 
 Après la description du bug vient la phase d'enquête.  Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré.  Pour cela, à vous d'utiliser les bons outils ! 
 
