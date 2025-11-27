@@ -29,53 +29,30 @@ résultat obtenu est bine une reponce aux sondes Ping, crf ci dessous.
 
 **conclusion la direction possède donc bien d'une connectivité internet**
 
-Après la description du bug vient la phase d'enquête.  Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré.  Pour cela, à vous d'utiliser les bons outils ! 
+vérifie le fonctionnement correct du DNS
+Le message d'erreur parle de panne dans la résolution de noms. Nous pouvons soupçonner qu'il y a un problème au niveau du DNS.
+Pour s'assurer qu'il fonctionne, nous pouvons le tester en faisant une requête via dig directement vers lui, depuis le client
 
-Dans ce rapport, pour chaque outil utilisé : 
+<img width="688" height="445" alt="image" src="https://github.com/user-attachments/assets/943a41b6-d10b-40c8-a567-1d8945e25d38" />
 
-- Nommez-le
-- Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres 
-- Indiquez quel serait le résultat que vous obtiendriez en situation normale (= _output attendu_)
-- Donnez l'_output obtenu_ (screenshot ou output textuel selon les circonstances)
-- Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse) 
-
-### Liste des outils :
-
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
-- Wireshark,
-- netstat,
-- les logs du/des services concernés 
-
-Selon les cas, vous pourriez aussi utiliser : 
-- ping, 
-- traceroute, 
-- ip a, 
-- dig/nslookup, 
-- affichage de fichiers systèmes, 
-- nmap, ... 
-
-Note : Au stade actuel, vous **ne devez toujours pas** aller **examiner les fichiers de configuration**. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.  
+**conclusion le DNS n'es pas configurer correctement et n'autorise pas la récursion **
 
 ## 3. Identification et description du problème 
 
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.  
+- La connectivité réseau et le fonctionnement au niveau de la couche transport sont correct : le problème est à la couche applicative.
+- L'output du ping www.google.com nous indique un problème de résolution de noms
+- en analysant le dig nous pouvons voir qu'il y a un problème de demande de récursion non accepter par le Serveur DNS
 
-1. Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.  
+En consultant le fichier de config etc/bind/named.conf nous trouvons ceci 
 
+<img width="483" height="293" alt="image" src="https://github.com/user-attachments/assets/600d7683-a55f-4318-b578-c2842e40316e" />
 
-Exemple fictif et non technique :  
-   * Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.   
-   * J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-   * Hypothèse : mon fils a mangé le chocolat.  
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident. 
-
-
-2. Votre hypothèse devrait vous indiquer une erreur probable dans les configurations.  Allez à présent vérifier dans les fichiers de configuration si elle est correcte.  
+la ligne concernant le récursion indique effectivement un réseau erronée.
 
 ## 4. Proposition de solution 
-Une fois le problème identifié, il faut le corriger.  
 
-- Expliquez les changements effectués pour rétablir l'état attendu du système. 
-- Validez votre résolution :
-  * donnez les commandes à utiliser pour prouver que le bug est résolu. 
-  * montrer une preuve (screenshot) que c'est bien le cas
+Le problème peut se solutionner rapidement en remplaçant l'adresse de réseaux par celle du bon réseaux et en redémarrant le serveur.
+
+Pour vérifier que le bug est bien corrigé, il suffit de reproduire le ping qui mettait le problème en évidence :
+
+<img width="801" height="258" alt="image" src="https://github.com/user-attachments/assets/1c34a847-ad11-413d-9200-0060f379d195" />
